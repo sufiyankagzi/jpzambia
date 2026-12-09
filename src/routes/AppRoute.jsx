@@ -12,6 +12,7 @@ import Dashboard from "../pages/Dashboard/Dashboard";
 import MainLayout from "../layouts/MainLayout";
 import ProtectedRoute from "./ProtectedRoute";
 import UserMaster from "../pages/users/UserMaster";
+import PartyMaster from "../pages/parties/PartyMaster";
 
 const AppRoute = () => {
 
@@ -40,6 +41,7 @@ const AppRoute = () => {
 
                         <Route path="/admin/dashboard" element={<Dashboard />} />
                         <Route path="/user-master" element={<UserMaster />}/>
+                        <Route path="/party-master" element={<PartyMaster />}/>
 
                     </Route>
 
