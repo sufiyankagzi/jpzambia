@@ -1,4 +1,6 @@
+
 import React from "react";
+
 import {
     FiBriefcase,
     FiCheckCircle,
@@ -26,7 +28,16 @@ export const PartyAvatar = ({ name, size = "md" }) => {
     };
 
     return (
-        <div className={`${sizes[size] || sizes.md} rounded-xl bg-gradient-to-br from-slate-800 to-slate-600 text-white flex items-center justify-center font-bold shrink-0 shadow-sm`}>
+        <div className={`
+            ${sizes[size] || sizes.md}
+            rounded-xl
+            bg-gradient-to-br from-[#10253E] to-[#1B3858]
+            border border-[#C5A779]/40
+            text-[#E5D1A9]
+            flex items-center justify-center
+            font-bold shrink-0
+            shadow-sm shadow-[#10253E]/15
+        `}>
             {initials || <FiBriefcase />}
         </div>
     );
@@ -36,22 +47,31 @@ export const PartyAvatar = ({ name, size = "md" }) => {
 // STATUS BADGE
 export const StatusBadge = ({ status }) => {
 
-    const active =
-        Number(status) === 1 ||
-        String(status).toLowerCase() === "active";
+    const active = ["1", "active"].includes(
+    String(status).trim().toLowerCase()
+);
 
     return (
-        <span className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold ${
-            active
-                ? "bg-emerald-50 text-emerald-700"
-                : "bg-red-50 text-red-600"
-        }`}>
+        <span className={`
+            inline-flex items-center gap-1.5
+            px-3 py-1.5
+            rounded-full
+            text-xs font-semibold
+            border
+            ${
+                active
+                    ? "bg-emerald-50 text-emerald-700 border-emerald-200"
+                    : "bg-[#FBF3F1] text-[#B45345] border-[#E7D5D0]"
+            }
+        `}>
+
             {active
                 ? <FiCheckCircle size={13} />
                 : <FiXCircle size={13} />
             }
 
             {active ? "Active" : "Inactive"}
+
         </span>
     );
 };
@@ -72,11 +92,29 @@ export const ActionButton = ({
             title={title}
             onClick={onClick}
             disabled={disabled}
-            className={`w-9 h-9 flex items-center justify-center rounded-lg transition-all disabled:opacity-40 disabled:cursor-not-allowed ${
-                danger
-                    ? "text-red-500 hover:bg-red-50"
-                    : "text-slate-500 hover:bg-slate-100 hover:text-slate-900"
-            }`}
+            className={`
+                w-9 h-9
+                flex items-center justify-center
+                rounded-lg
+                border border-transparent
+                transition-all duration-200
+                disabled:opacity-40
+                disabled:cursor-not-allowed
+                ${
+                    danger
+                        ? `
+                            text-[#B45345]
+                            hover:bg-[#FBF3F1]
+                            hover:border-[#E7D5D0]
+                        `
+                        : `
+                            text-[#687789]
+                            hover:bg-[#F2ECE1]
+                            hover:text-[#10253E]
+                            hover:border-[#E7DCC9]
+                        `
+                }
+            `}
         >
             {icon}
         </button>
@@ -94,17 +132,23 @@ export const PartyActions = ({
     return (
         <div className="flex items-center gap-1">
 
+            {/* VIEW */}
+
             <ActionButton
                 icon={<FiEye size={16} />}
                 title="View Party"
                 onClick={onView}
             />
 
+            {/* EDIT */}
+
             <ActionButton
                 icon={<FiEdit2 size={16} />}
                 title="Edit Party"
                 onClick={onEdit}
             />
+
+            {/* DELETE */}
 
             <ActionButton
                 icon={<FiTrash2 size={16} />}

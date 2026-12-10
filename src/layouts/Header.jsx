@@ -55,7 +55,7 @@ const Header = ({ onMenuClick, onToggleSidebar }) => {
 
                 <div>
                     <h2 className="text-lg font-bold text-[#142B4A]">
-                        Welcome Back!
+                        Welcome ! JP 
                     </h2>
 
                     <p className="text-xs text-gray-400 hidden sm:block">

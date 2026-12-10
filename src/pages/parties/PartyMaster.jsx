@@ -389,175 +389,187 @@ const PartyMaster = () => {
 
 
     // RENDER
-    return (
+  return (
 
-        <div className="w-full min-h-screen bg-slate-50 p-3 sm:p-5 lg:p-4">
+    <div className="w-full min-h-screen bg-[#F0ECE3] p-3 sm:p-5 lg:p-4">
 
-            {/* PAGE HEADER */}
+        {/* PAGE HEADER */}
 
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
 
-                <div className="flex items-center gap-3">
+            <div className="flex items-center gap-3">
 
-                    <div className="w-11 h-11 rounded-xl bg-slate-900 text-white flex items-center justify-center shadow-sm">
-                        <FiUsers size={21} />
-                    </div>
+                <div className="relative w-12 h-12 rounded-2xl bg-[#10253E] text-white flex items-center justify-center shadow-[0_8px_20px_rgba(16,37,62,0.18)]">
 
-                    <div>
+                    <FiUsers size={22} />
 
-                        <h1 className="text-xl sm:text-2xl font-bold text-slate-900">
-                            Party Management
-                        </h1>
-
-                        <p className="text-xs sm:text-sm text-slate-500 mt-1">
-                            Manage customers, suppliers and party information.
-                        </p>
-
-                    </div>
+                    <span className="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-[#C5A779] border-[3px] border-[#F0ECE3]" />
 
                 </div>
 
+                <div>
 
-                <div className="flex items-center gap-2">
+                    <h1 className="text-xl sm:text-2xl font-bold text-[#10253E]">
+                        Party Management
+                    </h1>
 
-                    <button
-                        type="button"
-                        onClick={loadParties}
-                        disabled={loading}
-                        className="h-11 px-4 rounded-xl border border-slate-200 bg-white text-slate-600 hover:bg-slate-100 flex items-center justify-center gap-2 text-sm font-semibold transition disabled:opacity-50"
-                    >
-
-                        <FiRefreshCw
-                            size={16}
-                            className={loading ? "animate-spin" : ""}
-                        />
-
-                        <span className="hidden sm:inline">
-                            Refresh
-                        </span>
-
-                    </button>
-
-
-                    <button
-                        type="button"
-                        onClick={handleAdd}
-                        className="h-11 px-4 sm:px-5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white flex items-center justify-center gap-2 text-sm font-semibold shadow-sm transition"
-                    >
-
-                        <FiUserPlus size={17} />
-
-                        Add Party
-
-                    </button>
+                    <p className="text-xs sm:text-sm text-[#8A8070] mt-1">
+                        Manage customers, suppliers and party information.
+                    </p>
 
                 </div>
 
             </div>
 
 
-            {/* ERROR MESSAGE */}
+            {/* ACTION BUTTONS */}
 
-            {error && (
+            <div className="flex items-center gap-2">
 
-                <div className="mb-5 p-4 rounded-xl border border-red-200 bg-red-50 flex items-start gap-3">
+                <button
+                    type="button"
+                    onClick={loadParties}
+                    disabled={loading}
+                    className="h-11 px-4 rounded-xl border border-[#E2D6C4] bg-[#FFFEFC] text-[#43556A] hover:bg-[#F2ECE1] hover:border-[#C5A779] flex items-center justify-center gap-2 text-sm font-semibold transition-all duration-300 disabled:opacity-50"
+                >
 
-                    <FiAlertCircle
-                        size={20}
-                        className="text-red-600 mt-0.5 shrink-0"
+                    <FiRefreshCw
+                        size={16}
+                        className={loading ? "animate-spin" : ""}
                     />
 
-                    <div className="flex-1">
+                    <span className="hidden sm:inline">
+                        Refresh
+                    </span>
 
-                        <p className="text-sm font-semibold text-red-700">
-                            Unable to load parties
-                        </p>
+                </button>
 
-                        <p className="text-xs text-red-600 mt-1">
-                            {error}
-                        </p>
 
-                    </div>
+                <button
+                    type="button"
+                    onClick={handleAdd}
+                    className="relative overflow-hidden h-11 px-4 sm:px-5 rounded-xl bg-[#10253E] hover:bg-[#1B3858] text-white flex items-center justify-center gap-2 text-sm font-semibold shadow-[0_8px_20px_rgba(16,37,62,0.16)] hover:shadow-[0_12px_25px_rgba(16,37,62,0.22)] hover:-translate-y-0.5 transition-all duration-300"
+                >
 
-                    <button
-                        type="button"
-                        onClick={loadParties}
-                        className="text-xs font-semibold text-red-700 underline"
-                    >
-                        Retry
-                    </button>
+                    <span className="absolute top-0 left-0 w-[3px] h-full bg-[#C5A779]" />
+
+                    <FiUserPlus size={17} />
+
+                    Add Party
+
+                </button>
+
+            </div>
+
+        </div>
+
+
+        {/* ERROR MESSAGE */}
+
+        {error && (
+
+            <div className="mb-5 p-4 rounded-xl border border-red-200 bg-red-50 flex items-start gap-3">
+
+                <FiAlertCircle
+                    size={20}
+                    className="text-red-600 mt-0.5 shrink-0"
+                />
+
+                <div className="flex-1">
+
+                    <p className="text-sm font-semibold text-red-700">
+                        Unable to load parties
+                    </p>
+
+                    <p className="text-xs text-red-600 mt-1">
+                        {error}
+                    </p>
 
                 </div>
 
-            )}
-
-
-            {/* STATISTICS */}
-
-            <div className="mb-5">
-                <PartyStats parties={parties} />
-            </div>
-
-
-            {/* FILTERS */}
-
-            <div className="mb-5">
-
-                <PartyFilters
-                    search={search}
-                    setSearch={setSearch}
-                    statusFilter={statusFilter}
-                    setStatusFilter={setStatusFilter}
-                />
+                <button
+                    type="button"
+                    onClick={loadParties}
+                    className="text-xs font-semibold text-red-700 underline"
+                >
+                    Retry
+                </button>
 
             </div>
 
-
-            {/* PARTY TABLE */}
-
-            <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-
-                <PartyTable
-                    parties={paginatedParties}
-                    loading={loading}
-                    currentPage={currentPage}
-                    totalPages={totalPages}
-                    pageSize={pageSize}
-                    totalRecords={totalRecords}
-                    onView={handleView}
-                    onEdit={handleEdit}
-                    onDelete={handleDelete}
-                    onPageChange={handlePageChange}
-                    onPageSizeChange={handlePageSizeChange}
-                />
-
-            </div>
+        )}
 
 
-            {/* ADD / EDIT FORM */}
+        {/* STATISTICS */}
 
-            <PartyForm
-                isOpen={showForm}
-                mode={formMode}
-                initialData={selectedParty}
-                loading={formLoading}
-                onClose={handleCloseForm}
-                onSubmit={handleSubmit}
-            />
+        <div className="mb-5">
+            <PartyStats parties={parties} />
+        </div>
 
 
-            {/* VIEW PARTY */}
+        {/* FILTERS */}
 
-            <PartyView
-                isOpen={showView}
-                party={viewParty}
-                loading={viewLoading}
-                onClose={handleCloseView}
+        <div className="mb-5">
+
+            <PartyFilters
+                search={search}
+                setSearch={setSearch}
+                statusFilter={statusFilter}
+                setStatusFilter={setStatusFilter}
             />
 
         </div>
 
-    );
+
+        {/* PARTY TABLE */}
+
+        <div className="relative bg-[#FFFEFC] rounded-2xl border border-[#E7E0D5] shadow-[0_10px_35px_rgba(16,37,62,0.06)] overflow-hidden">
+
+            {/* GOLD TOP ACCENT */}
+
+            <div className="absolute top-0 left-0 w-full h-[3px] bg-gradient-to-r from-[#A88D62] via-[#E5D1A9] to-[#A88D62]" />
+
+            <PartyTable
+                parties={paginatedParties}
+                loading={loading}
+                currentPage={currentPage}
+                totalPages={totalPages}
+                pageSize={pageSize}
+                totalRecords={totalRecords}
+                onView={handleView}
+                onEdit={handleEdit}
+                onDelete={handleDelete}
+                onPageChange={handlePageChange}
+                onPageSizeChange={handlePageSizeChange}
+            />
+
+        </div>
+
+
+        {/* ADD / EDIT FORM */}
+
+        <PartyForm
+            isOpen={showForm}
+            mode={formMode}
+            initialData={selectedParty}
+            loading={formLoading}
+            onClose={handleCloseForm}
+            onSubmit={handleSubmit}
+        />
+
+
+        {/* VIEW PARTY */}
+
+        <PartyView
+            isOpen={showView}
+            party={viewParty}
+            loading={viewLoading}
+            onClose={handleCloseView}
+        />
+
+    </div>
+
+);
 
 };
 

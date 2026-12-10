@@ -1,3 +1,4 @@
+
 import React, { useMemo } from "react";
 
 import {
@@ -13,9 +14,14 @@ const PartyStats = ({ parties = [] }) => {
 
         const total = parties.length;
 
-        const active = parties.filter(
-            party => Number(party.status) === 1
-        ).length;
+        // Supports both string and numeric status
+        const active = parties.filter(party => {
+
+            const status = String(party.status).trim().toLowerCase();
+
+            return status === "active" || status === "1";
+
+        }).length;
 
         const inactive = total - active;
 
@@ -23,30 +29,22 @@ const PartyStats = ({ parties = [] }) => {
             {
                 title: "Total Parties",
                 value: total,
-                icon: FiUsers,
-                color: "bg-blue-50 text-blue-600",
-                iconBg: "bg-blue-100"
+                icon: FiUsers
             },
             {
                 title: "Active Parties",
                 value: active,
-                icon: FiUserCheck,
-                color: "bg-emerald-50 text-emerald-600",
-                iconBg: "bg-emerald-100"
+                icon: FiUserCheck
             },
             {
                 title: "Inactive Parties",
                 value: inactive,
-                icon: FiUserX,
-                color: "bg-rose-50 text-rose-600",
-                iconBg: "bg-rose-100"
+                icon: FiUserX
             },
             {
                 title: "Total Records",
                 value: total,
-                icon: FiActivity,
-                color: "bg-violet-50 text-violet-600",
-                iconBg: "bg-violet-100"
+                icon: FiActivity
             }
         ];
 
@@ -65,28 +63,55 @@ const PartyStats = ({ parties = [] }) => {
 
                     <div
                         key={index}
-                        className="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm hover:shadow-md transition duration-300"
+                        className="group relative overflow-hidden bg-[#FFFEFC] border border-[#E7E0D5] rounded-2xl p-5 shadow-[0_5px_20px_rgba(16,37,62,0.04)] hover:shadow-[0_12px_30px_rgba(16,37,62,0.10)] hover:-translate-y-1 transition-all duration-300"
                     >
 
-                        <div className="flex items-center justify-between">
+                        {/* TOP GOLD ACCENT */}
 
-                            <div>
+                        <div className="absolute top-0 left-0 w-full h-[3px] bg-gradient-to-r from-[#A88D62] via-[#E5D1A9] to-[#A88D62] opacity-70 group-hover:opacity-100 transition-opacity" />
 
-                                <p className="text-sm font-medium text-slate-500">
+                        {/* CARD CONTENT */}
+
+                        <div className="flex items-center justify-between gap-3">
+
+                            <div className="min-w-0">
+
+                                <p className="text-xs sm:text-sm font-semibold text-[#8A8070]">
                                     {item.title}
                                 </p>
 
-                                <h3 className="text-2xl font-bold text-slate-900 mt-2">
-                                    {item.value.toLocaleString()}
+                                <h3 className="text-2xl sm:text-3xl font-bold text-[#10253E] mt-2 tracking-tight">
+                                    {item.value.toLocaleString("en-IN")}
                                 </h3>
+
+                                <div className="flex items-center gap-1.5 mt-2">
+
+                                    <span className="w-1.5 h-1.5 rounded-full bg-[#C5A779]" />
+
+                                    <span className="text-[9px] font-bold tracking-[1px] text-[#A88D62] uppercase">
+                                        Party Overview
+                                    </span>
+
+                                </div>
 
                             </div>
 
-                            <div className={`w-12 h-12 rounded-xl ${item.color} flex items-center justify-center`}>
-                                <Icon size={23} />
+                            {/* ICON */}
+
+                            <div className="relative shrink-0 w-14 h-14 rounded-2xl bg-[#F2ECE1] border border-[#E7DCC9] flex items-center justify-center group-hover:bg-[#10253E] group-hover:border-[#10253E] transition-all duration-300">
+
+                                <Icon
+                                    size={25}
+                                    className="text-[#A88D62] group-hover:text-[#E5D1A9] transition-colors duration-300"
+                                />
+
                             </div>
 
                         </div>
+
+                        {/* BOTTOM DECORATION */}
+
+                        <div className="absolute -bottom-8 -right-8 w-24 h-24 rounded-full border border-[#C5A779]/10 pointer-events-none" />
 
                     </div>
 
