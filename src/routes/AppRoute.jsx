@@ -14,6 +14,7 @@ import ProtectedRoute from "./ProtectedRoute";
 import UserMaster from "../pages/users/UserMaster";
 import PartyMaster from "../pages/parties/PartyMaster";
 import DeliveryChallan from "../pages/DeliveryChallan/DeliveryChallan";
+import Receipt from "../pages/Receipt/Receipt";
 
 const AppRoute = () => {
 
@@ -44,7 +45,7 @@ const AppRoute = () => {
                         <Route path="/user-master" element={<UserMaster />}/>
                         <Route path="/party-master" element={<PartyMaster />}/>
                         <Route path="/delivery-challan" element={<DeliveryChallan />}/>
-
+                        <Route path="/receipt" element={<Receipt />}/>
                     </Route>
 
                 </Route>

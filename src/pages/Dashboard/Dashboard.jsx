@@ -24,6 +24,7 @@ const Dashboard = () => {
     const [users, setUsers] = useState([]);
     const [parties, setParties] = useState([]);
     const [challans, setChallans] = useState([]);
+    const [receipts, setReceipts] = useState([]);
 
     const [search, setSearch] = useState("");
     const [loading, setLoading] = useState(false);
@@ -126,23 +127,29 @@ const Dashboard = () => {
                 })
             };
 
-            const [
-                usersData,
-                partiesData,
-                challansData
-            ] = await Promise.all([
+           const [
+    usersData,
+    partiesData,
+    challansData,
+    receiptsData
+] = await Promise.all([
 
-                fetchAllRecords("users", headers),
+    fetchAllRecords("users", headers),
 
-                fetchAllRecords("parties", headers),
+    fetchAllRecords("parties", headers),
 
-                fetchAllRecords("delivery-challans", headers)
+    fetchAllRecords("delivery-challans", headers),
 
-            ]);
+    fetchAllRecords("receipts", headers)
 
-            setUsers(usersData);
-            setParties(partiesData);
-            setChallans(challansData);
+]);
+
+setUsers(usersData);
+setParties(partiesData);
+setChallans(challansData);
+setReceipts(receiptsData);
+
+            
 
         } catch (err) {
 
@@ -184,43 +191,78 @@ const Dashboard = () => {
 
     }, [challans]);
 
+    // =====================================
+// PARTY WISE RECEIPT AMOUNTS
+// =====================================
+
+const partyReceiptAmounts = useMemo(() => {
+
+    const amounts = {};
+
+    receipts.forEach((receipt) => {
+
+        const partyId = Number(receipt.partyid);
+
+        if (!partyId) return;
+
+        amounts[partyId] =
+            (amounts[partyId] || 0) +
+            Number(receipt.amount || 0);
+
+    });
+
+    return amounts;
+
+}, [receipts]);
+
     // PARTY ACCOUNT CALCULATION
-    const getPartyAmounts = (party) => {
+  // =====================================
+// PARTY ACCOUNT CALCULATION
+// =====================================
 
-        const opening = Number(
-            party.opening_balance || 0
-        );
+const getPartyAmounts = (party) => {
 
-        const openingType = String(
-            party.opening_balance_type || "Debit"
-        ).toLowerCase();
+    const opening = Number(
+        party.opening_balance || 0
+    );
 
-        const openingDebit =
-            openingType === "debit" ? opening : 0;
+    const openingType = String(
+        party.opening_balance_type || "Debit"
+    ).toLowerCase();
 
-        const openingCredit =
-            openingType === "credit" ? opening : 0;
+    const openingDebit =
+        openingType === "debit" ? opening : 0;
 
-        // DELIVERY CHALLAN DEBIT
-        const debit =
-            partyChallanAmounts[Number(party.id)] || 0;
+    const openingCredit =
+        openingType === "credit" ? opening : 0;
 
-        // PAYMENT CREDIT (Future Module)
-        const credit = 0;
+    // DELIVERY CHALLAN DEBIT
 
-        const totalDebit = openingDebit + debit;
+    const debit =
+        partyChallanAmounts[Number(party.id)] || 0;
 
-        const totalCredit = openingCredit + credit;
+    // RECEIPT CREDIT
 
-        const closing = totalDebit - totalCredit;
+    const receiptCredit =
+        partyReceiptAmounts[Number(party.id)] || 0;
 
-        return {
-            opening,
-            debit,
-            credit,
-            closing
-        };
+    // TOTAL CREDIT INCLUDING OPENING CREDIT
+
+    const credit = openingCredit + receiptCredit;
+
+    // CLOSING BALANCE
+
+    const totalDebit = openingDebit + debit;
+
+    const closing = totalDebit - credit;
+
+    return {
+        opening,
+        debit,
+        credit,
+        closing
     };
+};
 
     // SEARCH PARTY
     const filteredParties = useMemo(() => {
@@ -275,29 +317,26 @@ const Dashboard = () => {
 
         );
 
-    }, [filteredParties, partyChallanAmounts]);
+    }, [filteredParties, partyChallanAmounts, partyReceiptAmounts]);
 
     // TOTAL OUTSTANDING
-    const totalOutstanding = useMemo(() => {
+   // =====================================
+// TOTAL OUTSTANDING
+// =====================================
 
-        return parties.reduce((total, party) => {
+const totalOutstanding = useMemo(() => {
 
-            const amounts = getPartyAmounts(party);
+    return parties.reduce((total, party) => {
 
-            const openingType = String(
-                party.opening_balance_type || "Debit"
-            ).toLowerCase();
+        const amounts = getPartyAmounts(party);
 
-            const openingDebit =
-                openingType === "debit"
-                    ? amounts.opening
-                    : 0;
+        // Only positive debit balances are outstanding
 
-            return total + openingDebit + amounts.debit;
+        return total + Math.max(0, amounts.closing);
 
-        }, 0);
+    }, 0);
 
-    }, [parties, partyChallanAmounts]);
+}, [parties, partyChallanAmounts, partyReceiptAmounts]);
 
     // TOTAL CHALLAN AMOUNT
     const totalChallanAmount = useMemo(() => {
@@ -459,12 +498,12 @@ const Dashboard = () => {
     />
 
     <StatCard
-        title="Total Outstanding"
-        value={totalOutstanding}
-        subtitle="Opening Debit + Challan Amount"
-        icon={FiDollarSign}
-        type="amount"
-    />
+    title="Total Outstanding"
+    value={totalOutstanding}
+    subtitle="Opening + Challan - Receipts"
+    icon={FiDollarSign}
+    type="amount"
+/>
 
 </div>
 
@@ -491,7 +530,7 @@ const Dashboard = () => {
                         </div>
 
                         <p className="mt-2 text-xs text-[#8A8070]">
-                            Opening balance and delivery challan transactions
+                            Opening balance, delivery challans and received payments
                         </p>
 
                     </div>
