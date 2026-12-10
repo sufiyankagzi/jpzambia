@@ -30,13 +30,12 @@ const Sidebar = ({ isOpen, onClose, isCollapsed }) => {
 
     return (
         <>
-
             {/* MOBILE OVERLAY */}
 
             {isOpen && (
                 <div
                     onClick={onClose}
-                    className="fixed inset-0 bg-[#071426]/60 backdrop-blur-sm z-40 lg:hidden"
+                    className="fixed inset-0 bg-[#10253E]/65 backdrop-blur-sm z-40 lg:hidden"
                 />
             )}
 
@@ -46,7 +45,7 @@ const Sidebar = ({ isOpen, onClose, isCollapsed }) => {
                 className={`
                     fixed inset-y-0 left-0 z-50
                     h-screen h-dvh
-                    bg-[#101F35]
+                    bg-[#10253E]
                     text-white
                     flex flex-col
                     overflow-hidden
@@ -71,7 +70,7 @@ const Sidebar = ({ isOpen, onClose, isCollapsed }) => {
                 <div className={`
                     h-[82px] min-h-[82px]
                     flex items-center
-                    border-b border-white/[0.07]
+                    border-b border-white/[0.08]
                     shrink-0
                     ${isCollapsed
                         ? "lg:justify-center px-3"
@@ -81,9 +80,9 @@ const Sidebar = ({ isOpen, onClose, isCollapsed }) => {
 
                     <div className="flex items-center gap-3">
 
-                        <div className="w-11 h-11 min-w-[44px] rounded-xl bg-gradient-to-br from-blue-400 to-blue-700 flex items-center justify-center shadow-lg shadow-blue-500/20">
+                        <div className="w-11 h-11 min-w-[44px] rounded-xl bg-gradient-to-br from-[#E5D1A9] to-[#A88D62] flex items-center justify-center shadow-lg shadow-black/20">
 
-                            <span className="text-white text-xl font-extrabold">
+                            <span className="text-[#10253E] text-xl font-extrabold">
                                 JP
                             </span>
 
@@ -91,11 +90,11 @@ const Sidebar = ({ isOpen, onClose, isCollapsed }) => {
 
                         <div className={isCollapsed ? "lg:hidden" : ""}>
 
-                            <h2 className="text-[17px] font-extrabold tracking-[2px]">
+                            <h2 className="text-[17px] font-extrabold tracking-[2px] text-white">
                                 JP ZAMBIA
                             </h2>
 
-                            <p className="text-[9px] text-blue-300/70 tracking-[3px] mt-0.5">
+                            <p className="text-[9px] text-[#E5D1A9] tracking-[3px] mt-0.5">
                                 BUSINESS ERP
                             </p>
 
@@ -105,7 +104,7 @@ const Sidebar = ({ isOpen, onClose, isCollapsed }) => {
 
                     <button
                         onClick={onClose}
-                        className="lg:hidden text-slate-400 hover:text-white"
+                        className="lg:hidden text-[#C8D1DC] hover:text-[#E5D1A9] transition-colors"
                     >
                         <FiX size={21} />
                     </button>
@@ -126,11 +125,11 @@ const Sidebar = ({ isOpen, onClose, isCollapsed }) => {
 
                         <div className="flex items-center justify-between px-3 mb-5">
 
-                            <p className="text-[10px] font-bold uppercase tracking-[2px] text-slate-500">
+                            <p className="text-[10px] font-bold uppercase tracking-[2px] text-[#A9A18F]">
                                 Workspace
                             </p>
 
-                            <span className="text-[9px] text-slate-600">
+                            <span className="text-[9px] text-[#8A8070]">
                                 MAIN
                             </span>
 
@@ -164,8 +163,8 @@ const Sidebar = ({ isOpen, onClose, isCollapsed }) => {
                                         }
 
                                         ${isActive
-                                            ? "bg-gradient-to-r from-blue-600 to-blue-500 text-white shadow-lg shadow-blue-900/30"
-                                            : "text-slate-400 hover:text-white hover:bg-white/[0.06]"
+                                            ? "bg-gradient-to-r from-[#C5A779] to-[#E5D1A9] text-[#10253E] shadow-lg shadow-black/20"
+                                            : "text-[#C8D1DC] hover:text-white hover:bg-white/[0.07]"
                                         }
                                     `}
                                 >
@@ -200,7 +199,7 @@ const Sidebar = ({ isOpen, onClose, isCollapsed }) => {
 
                                             {isCollapsed && (
 
-                                                <span className="hidden lg:block absolute left-[68px] z-[60] whitespace-nowrap rounded-lg bg-[#1E3554] px-3 py-2 text-xs text-white opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all shadow-xl pointer-events-none">
+                                                <span className="hidden lg:block absolute left-[68px] z-[60] whitespace-nowrap rounded-lg bg-[#1B3858] border border-[#C5A779]/30 px-3 py-2 text-xs text-[#E5D1A9] opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all shadow-xl pointer-events-none">
                                                     {item.name}
                                                 </span>
 
@@ -223,12 +222,12 @@ const Sidebar = ({ isOpen, onClose, isCollapsed }) => {
 
                 {/* BOTTOM STATUS */}
 
-                <div className="p-3 shrink-0 border-t border-white/[0.05]">
+                <div className="p-3 shrink-0 border-t border-white/[0.08]">
 
                     <div className={`
                         rounded-2xl
-                        border border-white/[0.08]
-                        bg-gradient-to-br from-[#1A304E] to-[#15253B]
+                        border border-[#C5A779]/20
+                        bg-gradient-to-br from-[#1B3858] to-[#142B45]
                         p-3
                         ${isCollapsed ? "lg:flex lg:justify-center" : ""}
                     `}>
@@ -238,7 +237,7 @@ const Sidebar = ({ isOpen, onClose, isCollapsed }) => {
                             ${isCollapsed ? "lg:justify-center" : ""}
                         `}>
 
-                            <div className="w-9 h-9 min-w-[36px] rounded-lg bg-blue-500/15 flex items-center justify-center text-blue-400">
+                            <div className="w-9 h-9 min-w-[36px] rounded-lg bg-[#C5A779]/15 flex items-center justify-center text-[#E5D1A9]">
 
                                 <FiActivity size={18} />
 
@@ -262,7 +261,7 @@ const Sidebar = ({ isOpen, onClose, isCollapsed }) => {
 
                     <p className={`
                         text-center text-[9px] tracking-wider
-                        text-slate-600 mt-4
+                        text-[#8A8070] mt-4
                         ${isCollapsed ? "lg:hidden" : ""}
                     `}>
                         © 2026 JP ZAMBIA ERP
