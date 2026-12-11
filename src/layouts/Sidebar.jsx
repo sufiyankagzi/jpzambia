@@ -12,11 +12,11 @@ import {
     FiBookOpen,
     FiX,
     FiChevronRight,
-    FiActivity
+    FiActivity,FiDatabase
 } from "react-icons/fi";
 
 const menuItems = [
-    { name: "Dashboard", path: "/dashboard", icon: FiGrid },
+    { name: "Dashboard", path: "/admin/dashboard", icon: FiGrid },
     { name: "User Master", path: "/user-master", icon: FiUsers },
     { name: "Party Master", path: "/party-master", icon: FiUsers },
     { name: "Delivery Challan", path: "/delivery-challan", icon: FiTruck },
@@ -24,10 +24,17 @@ const menuItems = [
     { name: "Damage", path: "/damage", icon: FiAlertCircle },
     { name: "Discount", path: "/discount", icon: FiPercent },
     { name: "Party Ledger", path: "/party-ledger", icon: FiBookOpen },
+    { name: "Backup Management", path: "/backup-management", icon: FiDatabase, adminOnly: true }
 ];
 
 const Sidebar = ({ isOpen, onClose, isCollapsed }) => {
+    const user = JSON.parse(localStorage.getItem("user") || "{}");
 
+const isAdmin = user.role?.toLowerCase() === "admin";
+
+const visibleMenuItems = menuItems.filter(
+    (item) => !item.adminOnly || isAdmin
+);
     return (
         <>
             {/* MOBILE OVERLAY */}
@@ -115,11 +122,11 @@ const Sidebar = ({ isOpen, onClose, isCollapsed }) => {
                 {/* NAVIGATION */}
 
                 <nav className={`
-                    flex-1 min-h-0
-                    pt-7
-                    overflow-y-auto overflow-x-hidden
-                    ${isCollapsed ? "px-3" : "px-4"}
-                `}>
+    flex-1 min-h-0
+    pt-7
+    overflow-y-auto overflow-x-hidden scrollbar-hide
+    ${isCollapsed ? "px-3" : "px-4"}
+`}>
 
                     {!isCollapsed && (
 
@@ -139,7 +146,7 @@ const Sidebar = ({ isOpen, onClose, isCollapsed }) => {
 
                     <div className="space-y-2">
 
-                        {menuItems.map((item) => {
+                        {visibleMenuItems.map((item) => {
 
                             const Icon = item.icon;
 

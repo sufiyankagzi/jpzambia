@@ -34,7 +34,7 @@ const Header = ({ onMenuClick, onToggleSidebar }) => {
 
     return (
 
-        <header className="h-[72px] bg-[#10253E] border-b border-[#C5A779]/30 flex items-center justify-between px-4 md:px-7 sticky top-0 z-30 shadow-lg relative">
+        <header className="h-[72px] min-h-[72px] shrink-0 bg-[#10253E] border-b border-[#C5A779]/30 flex items-center justify-between px-4 md:px-7 sticky top-0 z-40 shadow-lg relative">
 
             {/* GOLD TOP ACCENT */}
 

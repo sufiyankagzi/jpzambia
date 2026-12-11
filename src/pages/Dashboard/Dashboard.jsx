@@ -11,8 +11,11 @@ import {
     FiArrowUpRight,
     FiArrowDownRight,
     FiActivity,
-    FiFileText
+    FiFileText,
+    FiDownload
 } from "react-icons/fi";
+import { jsPDF } from "jspdf";
+import autoTable from "jspdf-autotable";
 
 // API BASE URL
 const API_URL = (
@@ -350,6 +353,305 @@ const totalOutstanding = useMemo(() => {
 
     }, [challans]);
 
+    // =====================================
+// EXPORT DASHBOARD PDF
+// =====================================
+
+const exportDashboardPDF = () => {
+
+    try {
+
+        const doc = new jsPDF({
+            orientation: "landscape",
+            unit: "mm",
+            format: "a4"
+        });
+
+        const pageWidth = doc.internal.pageSize.getWidth();
+
+        // TITLE
+
+        doc.setFillColor(16, 37, 62);
+
+        doc.rect(0, 0, pageWidth, 32, "F");
+
+        doc.setTextColor(229, 209, 169);
+
+        doc.setFontSize(19);
+        doc.setFont("helvetica", "bold");
+
+        doc.text("JP ZAMBIA ERP", 14, 13);
+
+        doc.setFontSize(13);
+
+        doc.text("DASHBOARD REPORT", 14, 23);
+
+        // REPORT DATE
+
+        doc.setFontSize(9);
+        doc.setFont("helvetica", "normal");
+
+        doc.setTextColor(255, 255, 255);
+
+        const reportDate = new Date().toLocaleString("en-GB");
+
+        doc.text(
+            `Generated: ${reportDate}`,
+            pageWidth - 14,
+            19,
+            { align: "right" }
+        );
+
+
+        // SUMMARY CARDS
+
+        const summaryY = 40;
+
+        const cardWidth = 85;
+        const cardHeight = 22;
+        const gap = 7;
+
+        const summaryCards = [
+
+            {
+                title: "TOTAL PARTIES",
+                value: parties.length.toString()
+            },
+
+            {
+                title: "DELIVERY CHALLANS",
+                value: challans.length.toString()
+            },
+
+            {
+                title: "TOTAL OUTSTANDING",
+                value: `ZMW ${formatAmount(totalOutstanding)}`
+            }
+
+        ];
+
+        summaryCards.forEach((card, index) => {
+
+            const x = 14 + index * (cardWidth + gap);
+
+            doc.setFillColor(242, 236, 225);
+
+            doc.roundedRect(
+                x,
+                summaryY,
+                cardWidth,
+                cardHeight,
+                2,
+                2,
+                "F"
+            );
+
+            doc.setTextColor(138, 128, 112);
+
+            doc.setFontSize(8);
+            doc.setFont("helvetica", "bold");
+
+            doc.text(card.title, x + 5, summaryY + 7);
+
+            doc.setTextColor(16, 37, 62);
+
+            doc.setFontSize(12);
+
+            doc.text(card.value, x + 5, summaryY + 16);
+
+        });
+
+
+        // PARTY ACCOUNT SUMMARY TITLE
+
+        doc.setTextColor(16, 37, 62);
+
+        doc.setFontSize(12);
+        doc.setFont("helvetica", "bold");
+
+        doc.text(
+            "PARTY ACCOUNT SUMMARY",
+            14,
+            73
+        );
+
+
+        // TABLE DATA
+
+        const tableRows = filteredParties.map((party) => {
+
+            const amounts = getPartyAmounts(party);
+
+            const status = getStatus(party.status);
+
+            return [
+
+                status.label,
+
+                party.party_name || "-",
+
+                party.mobile || party.mobile_number || "-",
+
+                formatAmount(amounts.opening),
+
+                formatAmount(amounts.debit),
+
+                formatAmount(amounts.credit),
+
+                formatAmount(amounts.closing)
+
+            ];
+
+        });
+
+
+        // GRAND TOTAL ROW
+
+        tableRows.push([
+
+            "",
+
+            "",
+
+            "GRAND TOTAL",
+
+            formatAmount(totals.opening),
+
+            formatAmount(totals.debit),
+
+            formatAmount(totals.credit),
+
+            formatAmount(totals.closing)
+
+        ]);
+
+
+        // GENERATE TABLE
+
+        autoTable(doc, {
+
+            startY: 78,
+
+            head: [[
+                "Status",
+                "Party Name",
+                "Mobile",
+                "Opening",
+                "Debit",
+                "Credit",
+                "Closing"
+            ]],
+
+            body: tableRows,
+
+            theme: "grid",
+
+            margin: {
+                left: 14,
+                right: 14,
+                bottom: 18
+            },
+
+            styles: {
+                font: "helvetica",
+                fontSize: 8,
+                cellPadding: 3,
+                textColor: [55, 65, 81],
+                lineColor: [231, 224, 213],
+                lineWidth: 0.2
+            },
+
+            headStyles: {
+                fillColor: [16, 37, 62],
+                textColor: [229, 209, 169],
+                fontStyle: "bold"
+            },
+
+            alternateRowStyles: {
+                fillColor: [250, 249, 246]
+            },
+
+            columnStyles: {
+
+                0: { cellWidth: 22 },
+
+                1: { cellWidth: 55 },
+
+                2: { cellWidth: 35 },
+
+                3: { halign: "right" },
+
+                4: { halign: "right" },
+
+                5: { halign: "right" },
+
+                6: { halign: "right" }
+
+            },
+
+            didParseCell: function (data) {
+
+                // GRAND TOTAL ROW
+
+                if (
+                    data.section === "body" &&
+                    data.row.index === tableRows.length - 1
+                ) {
+
+                    data.cell.styles.fillColor = [16, 37, 62];
+
+                    data.cell.styles.textColor = [229, 209, 169];
+
+                    data.cell.styles.fontStyle = "bold";
+
+                }
+
+            },
+
+            didDrawPage: function (data) {
+
+                const pageHeight = doc.internal.pageSize.getHeight();
+
+                // FOOTER
+
+                doc.setFontSize(8);
+
+                doc.setTextColor(138, 128, 112);
+
+                doc.text(
+                    "JP Zambia ERP | Dashboard Report",
+                    14,
+                    pageHeight - 8
+                );
+
+                doc.text(
+                    `Page ${data.pageNumber}`,
+                    pageWidth - 14,
+                    pageHeight - 8,
+                    { align: "right" }
+                );
+
+            }
+
+        });
+
+
+        // SAVE PDF
+
+        doc.save(
+            `JP-Zambia-Dashboard-${new Date().toISOString().slice(0, 10)}.pdf`
+        );
+
+
+    } catch (error) {
+
+        console.error("PDF Export Error:", error);
+
+        alert("Unable to generate PDF. Please try again.");
+
+    }
+
+};
     // STATUS
     const getStatus = (status) => {
 
@@ -460,6 +762,15 @@ const totalOutstanding = useMemo(() => {
                     Refresh Data
 
                 </button>
+                <button
+    onClick={exportDashboardPDF}
+    disabled={loading || parties.length === 0}
+    className="flex items-center justify-center gap-2 rounded-xl border border-[#C5A779] bg-white px-5 py-3 text-sm font-semibold text-[#10253E] shadow-sm transition hover:bg-[#F2ECE1] disabled:cursor-not-allowed disabled:opacity-50"
+>
+    <FiDownload size={17} />
+
+    Export PDF
+</button>
 
             </div>
 

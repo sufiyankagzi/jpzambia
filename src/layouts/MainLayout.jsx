@@ -14,7 +14,7 @@ const MainLayout = () => {
     };
 
     return (
-        <div className="flex min-h-screen w-full min-w-0 overflow-x-hidden bg-[#F4F7FC]">
+        <div className="flex h-screen h-dvh w-full min-w-0 overflow-hidden bg-[#F4F7FC]">
 
             {/* SIDEBAR */}
             <Sidebar
@@ -26,8 +26,8 @@ const MainLayout = () => {
             {/* MAIN AREA */}
             <div
                 className={`
-                    flex min-h-screen min-w-0 w-full flex-1 flex-col
-                    overflow-x-hidden
+                    flex h-full min-h-0 min-w-0 w-full flex-1 flex-col
+                    overflow-hidden
                     transition-[margin] duration-300 ease-in-out
                     ${sidebarCollapsed
                         ? "lg:ml-[80px]"
@@ -36,18 +36,19 @@ const MainLayout = () => {
                 `}
             >
 
-                {/* HEADER */}
+                {/* FIXED HEADER */}
                 <Header
                     onMenuClick={() => setSidebarOpen(true)}
                     onToggleSidebar={toggleSidebar}
                 />
 
-                {/* PAGE CONTENT */}
+                {/* SCROLLABLE PAGE CONTENT */}
                 <main className="
                     min-h-0
                     min-w-0
                     w-full
                     flex-1
+                    overflow-y-auto
                     overflow-x-hidden
                     p-3
                     sm:p-4
