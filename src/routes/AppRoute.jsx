@@ -17,6 +17,8 @@ import PartyMaster from "../pages/parties/PartyMaster";
 import DeliveryChallan from "../pages/DeliveryChallan/DeliveryChallan";
 import Receipt from "../pages/Receipt/Receipt";
 import BackupManagement from "../pages/Backup/BackupManagement";
+import PartyLedger from "../pages/PartyLedger/PartyLedger";
+import PartyLedgerView from "../pages/PartyLedger/PartyLedgerView";
 
 const AppRoute = () => {
 
@@ -66,6 +68,15 @@ const AppRoute = () => {
                         <Route
                             path="receipt"
                             element={<Receipt />}
+                        />
+                        <Route
+                            path="party-ledger"
+                            element={<PartyLedger />}
+                        />
+
+                        <Route
+                            path="party-ledger/:id"
+                            element={<PartyLedgerView />}
                         />
 
                         {/* ADMIN ONLY */}
